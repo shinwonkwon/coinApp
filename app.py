@@ -1,16 +1,17 @@
 import streamlit as st
-from metrics import REGIONS, kpis, by_month
-st.title("Net revenue")
-st.caption("Excludes refunds. Amounts in EUR.")
-with st.container(horizontal=True):
-    region = st.selectbox("Region", REGIONS)
-    quarter = st.segmented_control(
-        "Quarter", ["Q1", "Q2", "Q3", "Q4"],
-        default="Q3", required=True,
-    )
-k = kpis(region, quarter)
-grid = st.grid(3, border=True)
-grid.metric("Revenue", k.revenue, k.revenue_delta)
-grid.metric("Orders", k.orders, k.orders_delta)
-grid.metric("Avg. order", k.aov, k.aov_delta)
-st.bar_chart(by_month(region), x="month")
+
+st.title("Hello Streamlit-er 👋")
+st.markdown(
+    """ 
+    This is a playground for you to try Streamlit and have fun. 
+
+    **There's :rainbow[so much] you can build!**
+    
+    We prepared a few examples for you to get started. Just 
+    click on the buttons above and discover what you can do 
+    with Streamlit. 
+    """
+)
+
+if st.button("Send balloons!"):
+    st.balloons()
